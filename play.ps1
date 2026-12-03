@@ -3,15 +3,13 @@
     Chạy game cờ vua (Java 21).
 
 .DESCRIPTION
-    .\play.ps1          Chơi trên terminal (mặc định, không cần giao diện đồ họa)
-    .\play.ps1 -Gui     Mở giao diện JavaFX
+    .\play.ps1          Chơi trên terminal
     .\play.ps1 -Test    Chạy toàn bộ unit test
 
-    Chế độ terminal chỉ cần JDK 21 trở lên (biên dịch bằng javac, không cần Maven, không cần mạng).
-    -Gui và -Test dùng Maven qua mvnw.cmd (lần đầu cần có mạng).
+    Chơi chỉ cần JDK 21 trở lên (biên dịch bằng javac, không cần Maven, không cần mạng).
+    -Test dùng Maven qua mvnw.cmd (lần đầu cần có mạng).
 #>
 param(
-    [switch]$Gui,
     [switch]$Test
 )
 
@@ -57,19 +55,13 @@ if ($Test) {
     exit 0
 }
 
-if ($Gui) {
-    Invoke-Maven @('-q', 'javafx:run')
-    exit 0
-}
-
-# Chế độ terminal: biên dịch trực tiếp bằng javac (bỏ qua các lớp JavaFX), rồi chạy ConsoleMain.
+# Biên dịch trực tiếp bằng javac rồi chạy ConsoleMain.
 $source = Join-Path $PSScriptRoot 'src\main\java'
 $classes = Join-Path $PSScriptRoot 'target\console-classes'
 $files = @()
-foreach ($dir in 'model', 'logic', 'controller') {
+foreach ($dir in 'model', 'logic', 'controller', 'view') {
     $files += Get-ChildItem -LiteralPath (Join-Path $source $dir) -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }
 }
-$files += (Join-Path $source 'view\ConsoleView.java')
 $files += (Join-Path $source 'ConsoleMain.java')
 
 New-Item -ItemType Directory -Force -Path $classes | Out-Null

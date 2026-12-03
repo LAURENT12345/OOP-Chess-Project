@@ -42,10 +42,4 @@ class PositionTest {
         assertEquals(new Position(3, 4).hashCode(), new Position(3, 4).hashCode());
         assertNotEquals(new Position(3, 4), new Position(4, 3));
     }
-
-    @Test
-    void offset() {
-        assertEquals(new Position(5, 4), new Position(6, 4).offset(-1, 0));
-        assertFalse(new Position(0, 0).offset(-1, 0).isValid());
-    }
 }

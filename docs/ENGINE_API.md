@@ -1,6 +1,6 @@
-# Engine, controller và view – API và bản đồ class
+# Engine, controller và giao diện terminal – API và bản đồ class
 
-Engine nằm trong `model/` và `logic/`, controller trong `controller/` – cả ba **không phụ thuộc JavaFX**. Chỉ `view/` và `Main` dùng JavaFX.
+Engine nằm trong `model/` và `logic/`, controller trong `controller/`, giao diện terminal trong `view/`. Không dùng thư viện ngoài (chỉ JUnit để test).
 
 ## 1. Quy ước tọa độ
 
@@ -105,29 +105,16 @@ Các cách thô hơn:
 ### `controller/`
 | Class | Vai trò |
 |---|---|
-| `GameController` | Bắt click (chọn quân, hiện nước hợp lệ, đi), điều khiển bot, đồng hồ, các nút, lưu/tải. Không dùng JavaFX |
+| `GameController` | Chọn quân, hiện nước hợp lệ, đi quân; điều khiển bot, đồng hồ, Undo/Redo, đầu hàng, hòa, lưu/tải |
 | `UiBridge` | Những việc controller nhờ giao diện làm (vẽ lại, popup, hẹn giờ) |
 | `GameMode`, `GameSettings` | Chế độ chơi (2 người / máy ngẫu nhiên / máy tham ăn) và thiết lập ván |
 
-### `view/` (JavaFX)
+### `view/`
 | Class | Vai trò |
 |---|---|
-| `Main` (thư mục gốc `src/main/java`) | Điểm khởi động; chạy bằng `mvn javafx:run` |
-| `MainFrame` | Cửa sổ chính, cài `UiBridge`, chuyển menu ↔ ván cờ, đồng hồ thời gian thực, hộp thoại chọn file |
-| `MenuView` | Màn hình menu |
-| `GameView` | Bàn cờ + panel bên phải |
-| `BoardPanel` | Vẽ bàn 8x8, quân cờ, highlight ô chọn / nước vừa đi / nước hợp lệ, Vua bị chiếu |
-| `InfoPanel`, `PlayerCard`, `MoveListPanel` | Panel thông tin: người chơi + đồng hồ, trạng thái, danh sách nước đi, các nút |
-| `OverlayLayer` | Popup: phong cấp, kết thúc ván, đề nghị hòa, xác nhận |
-| `Theme`, `style.css` | Bảng màu, font, giao diện |
-| `ConsoleView` + `ConsoleMain` | Bản chơi trên terminal (không cần JavaFX): in bàn cờ bằng chữ, đọc lệnh `e2e4`, `undo`, `save`... Chạy bằng `.\play.ps1` |
+| `ConsoleView` | Giao diện terminal: in bàn cờ (ký tự quân cờ), đọc lệnh `e2e4`, `undo`, `save`..., cài `UiBridge` |
 
-### Command pattern nằm ở đâu
-- `logic/Command.java` – interface `execute()` / `undo()`.
-- `logic/MoveCommand.java` – *ConcreteCommand*: một nước đi; lưu `movedBefore` và `previousEnPassant` để Undo chính xác
-  (quân bị ăn nằm trong `Move`).
-- `logic/CommandManager.java` – *Invoker*: hai ngăn xếp `undoStack` / `redoStack`.
-- `logic/Game.java` – *Client/Receiver*: `makeMove` tạo `MoveCommand` và đưa cho `CommandManager`; `undo()` / `redo()` ủy quyền.
+`ConsoleMain` (thư mục gốc `src/main/java`) là điểm khởi động; chạy bằng `.\play.ps1`.
 
 ## 8. Luật cờ đã cài (cho Report)
 
@@ -154,7 +141,7 @@ Các cách thô hơn:
 
 ## 9. Cách chạy và kiểm chứng
 
-- Chạy game: `mvn javafx:run` (cần JDK 21).
+- Chạy game: `.\play.ps1` (cần JDK 21).
 - `mvn test` chạy:
 - `PerftTest`: đếm số thế cờ ở độ sâu 1–4 của 6 thế cờ chuẩn quốc tế, khớp 100% số liệu tham chiếu
   (đủ để tin sinh nước đi đúng cả nhập thành, bắt tốt qua đường, phong cấp, ghim quân).

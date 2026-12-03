@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Kiểm thử luồng click của controller bằng một UiBridge giả (không cần JavaFX). */
+/** Kiểm thử luồng click của controller bằng một UiBridge giả. */
 class GameControllerTest {
     /** UiBridge giả: ghi lại thông báo, trả lời popup theo cấu hình, chạy việc đã hẹn khi được gọi. */
     static class FakeUi implements UiBridge {

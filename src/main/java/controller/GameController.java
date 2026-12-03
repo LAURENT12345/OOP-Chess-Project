@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  * Cầu nối giữa giao diện và engine: bắt click chuột (chọn quân, hiện nước hợp lệ, click ô đích để đi),
  * điều khiển đồng hồ, bot, các nút chức năng và lưu/tải ván.
  * <p>
- * Lớp này không dùng JavaFX; mọi thứ cần giao diện (popup, hẹn giờ...) đi qua {@link UiBridge}.
+ * Mọi thứ cần giao diện (popup, hẹn giờ...) đi qua {@link UiBridge}.
  * Nó cũng là {@link GameObserver} của {@link Game}: khi ván đổi, nó báo giao diện vẽ lại.
  */
 public class GameController implements GameObserver {

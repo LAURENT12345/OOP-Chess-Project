@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Chơi thử giao diện dòng lệnh bằng đầu vào giả (không cần JavaFX). */
+/** Chơi thử giao diện dòng lệnh bằng đầu vào giả. */
 class ConsoleViewTest {
     /** Chạy một "phiên chơi" với các dòng nhập cho trước và trả về toàn bộ chữ in ra. */
     private static String play(String... lines) throws IOException {

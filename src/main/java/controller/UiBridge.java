@@ -6,8 +6,8 @@ import model.PieceType;
 import java.util.function.Consumer;
 
 /**
- * Những việc controller cần giao diện làm hộ. Controller không biết JavaFX, nên có thể
- * kiểm thử bằng một UiBridge giả; {@code view.MainFrame} cài đặt bản thật.
+ * Những việc controller cần giao diện làm hộ. Controller không biết giao diện cụ thể, nên có thể
+ * kiểm thử bằng một UiBridge giả; {@code view.ConsoleView} cài đặt bản thật.
  */
 public interface UiBridge {
     /** Loại thông báo popup. */

@@ -8,7 +8,7 @@ import model.Player;
  * (vì dựa vào {@link Game#getTurn()}); dừng khi ván kết thúc; báo thua khi hết giờ.
  * <p>
  * Lớp này không tự đếm giờ thực: bên ngoài (GUI) gọi {@link #tick(long)} định kỳ với thời gian
- * đã trôi qua, nên có thể kiểm thử mà không cần JavaFX.
+ * đã trôi qua, nên kiểm thử được mà không cần chờ giờ thật.
  */
 public class GameClock {
     private final Game game;

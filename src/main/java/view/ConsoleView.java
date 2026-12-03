@@ -24,9 +24,9 @@ import java.util.function.Consumer;
 
 /**
  * Giao diện dòng lệnh tối giản: in bàn cờ bằng chữ, đọc lệnh từ bàn phím.
- * Dùng chung {@link GameController} với giao diện JavaFX nên có đủ bot, đồng hồ, Undo/Redo, lưu/tải.
+ * Dùng {@link GameController} nên có đủ bot, đồng hồ, Undo/Redo, lưu/tải.
  * <p>
- * Không dùng JavaFX; đọc/ghi qua {@code BufferedReader}/{@code PrintStream} nên kiểm thử được bằng chuỗi.
+ * Đọc/ghi qua {@code BufferedReader}/{@code PrintStream} nên kiểm thử được bằng chuỗi.
  */
 public class ConsoleView implements UiBridge {
     private static final String DEFAULT_FILE = "vancho.chess";
