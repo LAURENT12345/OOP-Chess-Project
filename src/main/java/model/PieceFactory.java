@@ -3,7 +3,6 @@ package model;
 /**
  * Factory pattern: tạo quân cờ theo loại + màu.
  * Dùng khi dựng bàn cờ ban đầu, khi phong cấp và khi copy quân.
- * (Bản tạm của Nhân - Trình có thể mở rộng, giữ nguyên chữ ký {@code create}.)
  */
 public final class PieceFactory {
     private PieceFactory() {

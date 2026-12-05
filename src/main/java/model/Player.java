@@ -2,7 +2,6 @@ package model;
 
 /**
  * Người chơi: tên, màu quân, thời gian còn lại (mili giây).
- * (Bản tạm tối thiểu của Nhân để Game có chỗ gắn người chơi - Trình mở rộng cho đồng hồ.)
  */
 public class Player {
     private final String name;

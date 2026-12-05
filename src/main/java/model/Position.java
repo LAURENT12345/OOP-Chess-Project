@@ -6,7 +6,6 @@ package model;
  * Quy ước: {@code row = 0} là hàng 8 (phía quân Đen, trên cùng màn hình),
  * {@code row = 7} là hàng 1 (phía quân Trắng); {@code col = 0} là cột a, {@code col = 7} là cột h.
  * Ví dụ "e2" ↔ (row 6, col 4).
- * (Bản tạm của Nhân để engine biên dịch được - Trình có thể thay/mở rộng nhưng giữ nguyên quy ước.)
  */
 public final class Position {
     public static final int SIZE = 8;

@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Màu quân cờ. (Bản tạm của Nhân để engine biên dịch được - Trình có thể thay/mở rộng.)
+ * Màu quân cờ.
  */
 public enum Color {
     WHITE("Trắng"),

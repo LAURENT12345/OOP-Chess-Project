@@ -2,7 +2,6 @@ package model;
 
 /**
  * Loại quân cờ, kèm giá trị điểm (dùng cho bot greedy) và ký hiệu (dùng cho FEN / lưu file).
- * (Bản tạm của Nhân để engine biên dịch được - Trình có thể thay/mở rộng.)
  */
 public enum PieceType {
     KING(0, 'K'),
