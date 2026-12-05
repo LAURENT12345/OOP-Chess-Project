@@ -10,7 +10,7 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Điểm khởi động của game (chơi trên terminal).
+ * Điểm khởi động của bản chơi trên terminal (không cần JavaFX).
  * Chạy: {@code .\play.ps1} (PowerShell) hoặc {@code java -cp target/classes ConsoleMain}.
  */
 public class ConsoleMain {

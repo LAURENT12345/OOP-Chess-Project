@@ -37,6 +37,11 @@ public final class Position {
         return row >= 0 && row < SIZE && col >= 0 && col < SIZE;
     }
 
+    /** Ô cách ô này (dRow, dCol); có thể nằm ngoài bàn, hãy kiểm tra {@link #isValid()}. */
+    public Position offset(int dRow, int dCol) {
+        return new Position(row + dRow, col + dCol);
+    }
+
     /** Đọc tọa độ dạng "e2". */
     public static Position fromAlgebraic(String s) {
         if (s == null || s.length() != 2) {

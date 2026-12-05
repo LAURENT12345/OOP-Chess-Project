@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Chơi thử giao diện dòng lệnh bằng đầu vào giả. */
+/** Chơi thử giao diện dòng lệnh bằng đầu vào giả (không cần JavaFX). */
 class ConsoleViewTest {
     /** Chạy một "phiên chơi" với các dòng nhập cho trước và trả về toàn bộ chữ in ra. */
     private static String play(String... lines) throws IOException {
@@ -20,7 +20,7 @@ class ConsoleViewTest {
         PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8);
         BufferedReader in = new BufferedReader(new StringReader(String.join("\n", lines) + "\n"));
         new ConsoleView(in, out).run();
-        return bytes.toString(StandardCharsets.UTF_8);
+        return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
     @Test

@@ -1,13 +1,14 @@
-# OOP-Project – Cờ vua (Java, chơi trên terminal)
+# OOP-Project – Cờ vua (Java + JavaFX)
 
 ## Cách chạy
 
-Cần **JDK 21** trở lên (có `javac`). Chế độ terminal không cần Maven và không cần mạng; `-Test` dùng Maven (`mvnw`, lần đầu cần mạng).
+Cần **JDK 21** trở lên (có `javac`). Chế độ terminal không cần Maven và không cần mạng; `-Gui`/`-Test` dùng Maven (`mvnw`, lần đầu cần mạng).
 
 Trong PowerShell, tại thư mục dự án:
 
 ```powershell
-.\play.ps1          # chơi
+.\play.ps1          # chơi trên terminal (mặc định)
+.\play.ps1 -Gui     # giao diện JavaFX
 .\play.ps1 -Test    # chạy unit test
 ```
 

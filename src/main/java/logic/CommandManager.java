@@ -56,4 +56,14 @@ public class CommandManager {
         Collections.reverse(list);
         return list;
     }
+
+    /** Các lệnh đã bị hoàn tác (có thể Redo), theo thứ tự sẽ được làm lại. */
+    public List<Command> getUndone() {
+        return new ArrayList<>(redoStack);
+    }
+
+    public void clear() {
+        undoStack.clear();
+        redoStack.clear();
+    }
 }

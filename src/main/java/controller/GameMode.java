@@ -10,7 +10,7 @@ import java.util.Random;
 public enum GameMode {
     TWO_PLAYERS("2 người chơi"),
     VS_RANDOM_BOT("Chơi với máy (ngẫu nhiên)"),
-    VS_GREEDY_BOT("Chơi với máy (tham ăn)");
+    VS_GREEDY_BOT("Computer");
 
     private final String displayName;
 

@@ -24,9 +24,9 @@ import java.util.function.Consumer;
 
 /**
  * Giao diện dòng lệnh tối giản: in bàn cờ bằng chữ, đọc lệnh từ bàn phím.
- * Dùng {@link GameController} nên có đủ bot, đồng hồ, Undo/Redo, lưu/tải.
+ * Dùng chung {@link GameController} với giao diện JavaFX nên có đủ bot, đồng hồ, Undo/Redo, lưu/tải.
  * <p>
- * Đọc/ghi qua {@code BufferedReader}/{@code PrintStream} nên kiểm thử được bằng chuỗi.
+ * Không dùng JavaFX; đọc/ghi qua {@code BufferedReader}/{@code PrintStream} nên kiểm thử được bằng chuỗi.
  */
 public class ConsoleView implements UiBridge {
     private static final String DEFAULT_FILE = "vancho.chess";
@@ -127,13 +127,12 @@ public class ConsoleView implements UiBridge {
 
     private GameSettings askSettings() throws IOException {
         GameSettings s = new GameSettings();
-        String mode = prompt("Chế độ: 1) 2 người  2) Máy ngẫu nhiên  3) Máy tham ăn  [1]: ");
+        String mode = prompt("Chế độ: 1) 2 người  2) Computer  [1]: ");
         if (mode == null) {
             return null;
         }
         mode = mode.trim();
-        s.setMode(mode.equals("2") ? GameMode.VS_RANDOM_BOT
-                : mode.equals("3") ? GameMode.VS_GREEDY_BOT : GameMode.TWO_PLAYERS);
+        s.setMode(mode.equals("2") ? GameMode.VS_GREEDY_BOT : GameMode.TWO_PLAYERS);
         if (s.getMode().isBot()) {
             String side = prompt("Bạn cầm quân (w = Trắng, b = Đen) [w]: ");
             if (side == null) {

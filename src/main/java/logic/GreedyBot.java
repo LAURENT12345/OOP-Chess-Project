@@ -23,7 +23,7 @@ public class GreedyBot implements BotStrategy {
 
     @Override
     public String getName() {
-        return "Bot tham ăn";
+        return "Computer";
     }
 
     @Override
